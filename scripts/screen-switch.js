@@ -7,7 +7,6 @@
     // computer page: phone page (light names; the Dark versions pair up the same way)
     const PAIRS = {
         'BB.html': 'portfolio-mobile-light.html',
-        'about.html': 'portfolio-mobile-light.html#about',
         'projects.html': 'portfolio-mobile-light.html#projects',
         'leafai.html': 'cropcare-mobile.html',
         'ontrack.html': 'inform-mobile.html',
@@ -33,18 +32,43 @@
         }
     });
 
-    const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const rawPath = location.pathname.toLowerCase();
+    const normalizedPath = rawPath.replace(/\/+$/, '') || '/';
+    const isAbout = normalizedPath === '/about' || normalizedPath === '/about.html';
+    const here = (normalizedPath.split('/').pop() || 'index.html').toLowerCase();
     const phone = window.matchMedia('(max-width: 700px)');
     // Switching cuts short the browser's crossfade between pages, which it reports as a
     // skipped transition; that's expected here, so it isn't left as an error.
     const quiet = e => { if (e.viewTransition) e.viewTransition.ready.catch(function () {}); };
     window.addEventListener('pagereveal', quiet);
     window.addEventListener('pageswap', quiet);
+    function aboutPhonePage() {
+        let savedTheme;
+        try {
+            savedTheme = localStorage.getItem('theme-preference');
+        } catch (error) {
+            console.warn('Unable to read the saved theme preference.', error);
+        }
+        const isDark = savedTheme === 'dark' ||
+            (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        return `portfolio-mobile-${isDark ? 'dark' : 'light'}.html`;
+    }
     function go() {
+        if (isAbout) {
+            if (phone.matches) {
+                window.screenSwitching = true;
+                location.replace(aboutPhonePage() + location.search + '#about');
+            } else if (location.pathname !== '/about') {
+                window.screenSwitching = true;
+                location.replace('/about' + location.search + location.hash);
+            }
+            return;
+        }
+
         let target = (phone.matches ? toPhone : toComputer)[here];
         if (!target) return;
         // From the phone homepage's Projects or About part, back to that computer page.
-        const part = { '#projects': 'projects.html', '#about': 'about.html' }[location.hash];
+        const part = { '#projects': 'projects.html', '#about': '/about' }[location.hash];
         if (!phone.matches && /^portfolio-mobile-/.test(here) && part) {
             target = /dark/.test(here) ? dark(part) : part;
             history.replaceState(history.state, '', location.pathname + location.search);   // the hash is used up

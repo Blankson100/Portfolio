@@ -1,5 +1,10 @@
 {
+  "redirects": [
+    { "source": "/about.html", "destination": "/about", "statusCode": 301 },
+    { "source": "/aboutDark.html", "destination": "/about", "statusCode": 301 }
+  ],
   "rewrites": [
+    { "source": "/about", "destination": "/about.html" },
     { "source": "/share-card.jpg", "destination": "/api/share-card" }
   ],
   "functions": {
