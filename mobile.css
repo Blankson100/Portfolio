@@ -237,7 +237,7 @@ img.m-read-sticker {
 .m-peel-handle {
     pointer-events: auto;
     cursor: grab;
-    touch-action: pan-y;
+    touch-action: none;
     -webkit-tap-highlight-color: transparent;
 }
 .m-read-sticker.is-peeling .m-peel-handle {

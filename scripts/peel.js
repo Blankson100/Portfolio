@@ -80,6 +80,7 @@
         grab = { id: e.pointerId, offset: K - foldFor(local(e)) };
         handle.setPointerCapture(e.pointerId);
         svg.classList.add('is-peeling');
+        e.preventDefault();
     });
     handle.addEventListener('pointermove', e => {
         if (!grab || e.pointerId !== grab.id) return;
@@ -97,6 +98,9 @@
     };
     handle.addEventListener('pointerup', release);
     handle.addEventListener('pointercancel', release);
+    // Keep the page from scrolling while the corner is being dragged on a phone.
+    handle.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+
     // Let go: it springs back to its resting curl, overshooting a touch.
     function settle() {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { K = REST; draw(); return; }

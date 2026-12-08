@@ -294,11 +294,11 @@ V['rain'] = svg({ body: RAINDROPS });
 V['harmattan'] = svg({
     defs: '<clipPath id="scarf"><path d="M372,1002 C450,1060 625,1060 700,995 L708,1072 C625,1135 450,1135 366,1078 Z M610,1080 L700,1075 L735,1250 L640,1258 Z"/></clipPath>',
     raw: '<rect width="1085" height="1450" fill="#C9A46B" fill-opacity=".18"/>',
-    top: `<g clip-path="url(#scarf)" stroke="none">${Array.from({ length: 14 }, (_, i) => `<rect x="${352 + i * 30}" y="980" width="30" height="300" fill="${['#F2C14E', '#1E8449', '#F2C14E', '#C0392B'][i % 4]}"/>`).join('')}
+    body: `<g clip-path="url(#scarf)" stroke="none">${Array.from({ length: 14 }, (_, i) => `<rect x="${352 + i * 30}" y="980" width="30" height="300" fill="${['#F2C14E', '#1E8449', '#F2C14E', '#C0392B'][i % 4]}"/>`).join('')}
 <path d="M350,1040 H760 M350,1092 H760 M600,1150 H760 M600,1200 H760" stroke="#000" stroke-width="6"/></g>
-<path d="M372,1002 C450,1060 625,1060 700,995 L708,1072 C625,1135 450,1135 366,1078 Z" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M610,1080 L700,1075 L735,1250 L640,1258 Z" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
-    body: `${['M120,470 C180,440 230,500 290,470', 'M140,560 C190,535 230,585 275,560', 'M110,800 C170,770 220,830 280,800', 'M820,470 C880,440 930,500 975,470', 'M840,620 C890,595 930,645 970,620', 'M830,780 C890,750 940,810 975,780']
+<path d="M372,1002 C450,1060 625,1060 700,995 L708,1072 C625,1135 450,1135 366,1078 Z" fill="none"/>
+<path d="M610,1080 L700,1075 L735,1250 L640,1258 Z" fill="none"/>
+${['M120,470 C180,440 230,500 290,470', 'M140,560 C190,535 230,585 275,560', 'M110,800 C170,770 220,830 280,800', 'M820,470 C880,440 930,500 975,470', 'M840,620 C890,595 930,645 970,620', 'M830,780 C890,750 940,810 975,780']
         .map((d, i) => anim(`<path d="${d}" fill="none" stroke="#B08A55" stroke-width="8" stroke-opacity=".75"/>`, `animation:drift ${(4.5 + (i % 3) * 0.7).toFixed(1)}s ease-in-out -${(i * 1.3).toFixed(1)}s infinite`)).join('')}`,
 });
 
@@ -323,7 +323,7 @@ function glasses(lensFill, lensOpacity) {
     const lens = cx => `<rect x="${f(cx - 74)}" y="557.5" width="148" height="90" rx="30" fill="${lensFill}" fill-opacity="${lensOpacity}" stroke-width="11"/>`;
     const glare = cx => `<path d="M${f(cx - 50)},590 L${f(cx - 30)},572" fill="none" stroke="#fff" stroke-width="7" stroke-opacity=".85"/>`;
     return svg({
-        top: `<g transform="rotate(-4.9 524.5 602.5)" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        body: `<g transform="rotate(-4.9 524.5 602.5)">
 ${lens(413.6)}${lens(635.4)}${glare(413.6)}${glare(635.4)}
 <path d="M487.6,596 Q524.5,580 561.4,596" fill="none" stroke-width="11"/>
 <path d="M339.6,590 L290,584 M709.4,590 L772,598" fill="none" stroke-width="10"/>

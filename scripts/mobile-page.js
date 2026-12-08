@@ -28,11 +28,7 @@
                     if (img.dataset.previewLight) img.style.backgroundImage = 'url(' + (dark ? img.dataset.previewDark : img.dataset.previewLight) + ')';
                     img.src = src;
                 });
-                const page = dark ? body.dataset.darkPage : body.dataset.lightPage;
-                const route = window.portfolioRouteForPage
-                    ? window.portfolioRouteForPage(page, location.hash)
-                    : '/' + page.replace(/\.html$/i, '');
-                history.replaceState(history.state, '', route + location.search + location.hash);
+                history.replaceState(history.state, '', (dark ? body.dataset.darkPage : body.dataset.lightPage) + location.search + location.hash);
                 document.dispatchEvent(new Event('modechange'));
             }
             if (document.startViewTransition) document.startViewTransition(apply);

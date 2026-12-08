@@ -19,15 +19,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>
-    // Phones get the one-page mobile version; the saved mode wins over the device setting.
+    // Phones get the one-page mobile version, bigger screens the full site, each in light
+    // or dark to match the device's setting.
     (function () {
-      var dark;
-      try {
-        var savedMode = localStorage.getItem('portfolio-mode');
-        dark = savedMode === 'dark' || (savedMode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      } catch (err) {
-        dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      }
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       var phone = window.matchMedia('(max-width: 700px)').matches;
       var page = phone
         ? (dark ? 'portfolio-mobile-dark.html' : 'portfolio-mobile-light.html')

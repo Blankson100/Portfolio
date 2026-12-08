@@ -1,26 +1,4 @@
 {
-  "cleanUrls": true,
-  "redirects": [
-    { "source": "/dark", "destination": "/BBDark", "permanent": false },
-    { "source": "/dark/about", "destination": "/aboutDark", "permanent": false },
-    { "source": "/dark/projects", "destination": "/projectsDark", "permanent": false },
-    { "source": "/projects/crop-care", "destination": "/leafai", "permanent": false },
-    { "source": "/dark/projects/crop-care", "destination": "/leafaiDark", "permanent": false },
-    { "source": "/projects/on-track", "destination": "/ontrack", "permanent": false },
-    { "source": "/dark/projects/on-track", "destination": "/ontrackDark", "permanent": false },
-    { "source": "/projects/lign-transport", "destination": "/LignTransport", "permanent": false },
-    { "source": "/dark/projects/lign-transport", "destination": "/LignTransportDark", "permanent": false },
-    { "source": "/projects/clostra", "destination": "/clostra", "permanent": false },
-    { "source": "/dark/projects/clostra", "destination": "/clostraDark", "permanent": false },
-    { "source": "/projects/roster", "destination": "/roster", "permanent": false },
-    { "source": "/dark/projects/roster", "destination": "/rosterDark", "permanent": false },
-    { "source": "/case-studies/crop-care", "destination": "/cropcare-case-study", "permanent": false },
-    { "source": "/dark/case-studies/crop-care", "destination": "/cropcare-case-studyDark", "permanent": false },
-    { "source": "/case-studies/on-track", "destination": "/ontrack-case-study", "permanent": false },
-    { "source": "/dark/case-studies/on-track", "destination": "/ontrack-case-studyDark", "permanent": false },
-    { "source": "/case-studies/lign-transport", "destination": "/lign-case-study", "permanent": false },
-    { "source": "/dark/case-studies/lign-transport", "destination": "/lign-case-studyDark", "permanent": false }
-  ],
   "rewrites": [
     { "source": "/share-card.jpg", "destination": "/api/share-card" }
   ],
