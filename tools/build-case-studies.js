@@ -1,4 +1,4 @@
-// Builds the full case study pages, a light and a dark one per project, from the text in
+// Builds one theme-switchable full case study page per project from the text in
 // tools/case-study-content.js. Each page opens with the case study's cover, then the six
 // sections and the references, with the sections listed in the sidebar (highlighted as you
 // read) and the original PDF to download. "View Full Case Study" on each project page
@@ -14,6 +14,7 @@ const PAGES = {   // content key: the page's file name, its project page, its st
     ontrack: { file: 'ontrack-case-study', project: 'ontrack', stickers: 'ontrack' },
     lign: { file: 'lign-case-study', project: 'LignTransport', stickers: 'lign' },
 };
+const PROJECT_ROUTES = { leafai: '/leafai', ontrack: '/ontrack', LignTransport: '/lign-transport' };
 const LABELS = {   // sidebar names for the sections, as on the project pages
     introduction: 'Introduction', 'the-problem': 'The Problem', 'the-app': 'The App', 'design-process': 'Design Process',
     challenges: 'Challenges', 'whats-next': "What's Next", references: 'References',
@@ -540,22 +541,34 @@ function fileSize(file) {
     return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.round(bytes / 1024) + ' KB';
 }
 
-function page(key, dark) {
+function page(key) {
     const c = CONTENT[key], p = PAGES[key];
     const { html, sections } = render(c.body);
     const download = `<a class="cs-download-btn" href="${c.pdf}" download="${esc(c.pdfName)}">${DOWNLOAD_ICON}Download case study <span>PDF · ${fileSize(c.pdf)}</span></a>`;
-    const light = p.file + '.html', darkPage = p.file + 'Dark.html';
+    const pageTitle = `${c.name} | Bright Blankson`;
+    const description = `The ${c.name} case study by Bright Blankson, a product designer from Accra, Ghana.`;
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${esc(c.title)} - PortoBlknszzz</title>
-    <meta name="description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme-preference'); }
+            catch (error) { console.warn('Unable to read the saved theme preference.', error); }
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <title>${esc(pageTitle)}</title>
+    <meta name="description" content="${esc(description)}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akornor Blankson">
-    <meta property="og:title" content="Akornor Blankson, Product Designer">
-    <meta property="og:description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <meta property="og:title" content="${esc(pageTitle)}">
+    <meta property="og:description" content="${esc(description)}">
     <meta property="og:image" content="https://akornor.org/share-card.jpg?v=20261208">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -581,20 +594,22 @@ function page(key, dark) {
     <style>${STYLE}
     </style>
 </head>
-<body${dark ? ' class="dark-mode"' : ''}>
+<body>
+    <script>document.body.classList.toggle('dark-mode', document.documentElement.dataset.theme === 'dark');</script>
     <div class="grad-blur" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><span class="grad-blur-grain"></span></div>
     <div class="time-location-display" id="time-location"></div>
     <div class="right-pill">
         <div class="mode-container">
-            <button class="mode-btn${dark ? ' active' : ''}" title="Dark Mode"><img src="Darkmode.svg" alt="Dark"></button>
-            <button class="mode-btn${dark ? '' : ' active'}" title="Light Mode"><img src="BrightMode.svg" alt="Light"></button>
+            <button class="mode-btn" title="Dark Mode"><img src="Darkmode.svg" alt="Dark"></button>
+            <button class="mode-btn active" title="Light Mode"><img src="BrightMode.svg" alt="Light"></button>
+            <script>(function(){var b=document.querySelectorAll('.mode-btn');var d=document.documentElement.dataset.theme==='dark';if(b[0])b[0].classList.toggle('active',d);if(b[1])b[1].classList.toggle('active',!d);})();</script>
         </div>
     </div>
     <nav class="navbar">
         <ul class="nav-menu">
-            <li id="nav-home"><a href="${dark ? 'BBDark' : 'BB'}.html">Home</a></li>
-            <li id="nav-projects"><a href="${dark ? 'projectsDark' : 'projects'}.html">Projects</a></li>
-            <li id="nav-about"><a href="${dark ? 'aboutDark' : 'about'}.html">About</a></li>
+            <li id="nav-home"><a href="/">Home</a></li>
+            <li id="nav-projects"><a href="/projects">Projects</a></li>
+            <li id="nav-about"><a href="/about">About</a></li>
         </ul>
     </nav>
     <div id="content">
@@ -633,12 +648,11 @@ ${html}            <div class="cs-end">
     </div>
 ${M_BEE}
     <script>
-        // Back returns to this case study's project page: back through history when we came
-        // straight from it (so it opens where it was left), otherwise to it in this mode.
+        // Back returns to this case study's project page, or uses history when we came straight from it.
         function smartBack() {
-            const project = '${p.project}' + (document.body.classList.contains('dark-mode') ? 'Dark' : '') + '.html';
-            const from = document.referrer.split(/[?#]/)[0].split('/').pop().toLowerCase();
-            if (from === '${p.project.toLowerCase()}.html' || from === '${p.project.toLowerCase()}dark.html') {
+            const project = '${PROJECT_ROUTES[p.project]}';
+            const from = new URL(document.referrer || location.href).pathname.replace(/\\/$/, '').toLowerCase();
+            if (from === project.toLowerCase()) {
                 history.back();
                 return;
             }
@@ -655,35 +669,10 @@ ${M_BEE}
         updateTime();
         setInterval(updateTime, 60000);
 
-        // Mode switching happens in place, with the same blur crossfade as moving between pages,
-        // so a case study being read aloud keeps talking and the place on the page stays. The
-        // address becomes the other mode's page, so reloading or sharing it keeps the mode, and
-        // the menu points at that mode's pages.
-        const modeButtons = document.querySelectorAll('.mode-btn');
-        const MENU = { 'nav-home': ['BB.html', 'BBDark.html'], 'nav-projects': ['projects.html', 'projectsDark.html'], 'nav-about': ['about.html', 'aboutDark.html'] };
-        function setMode(dark) {
-            if (document.body.classList.contains('dark-mode') === dark) return;
-            function apply() {
-                document.body.classList.toggle('dark-mode', dark);
-                modeButtons[0].classList.toggle('active', dark);
-                modeButtons[1].classList.toggle('active', !dark);
-                Object.keys(MENU).forEach(function (id) {
-                    document.querySelector('#' + id + ' a').setAttribute('href', MENU[id][dark ? 1 : 0]);
-                });
-                history.replaceState(history.state, '', (dark ? '${darkPage}' : '${light}') + location.search + location.hash);
-                document.dispatchEvent(new Event('modechange'));
-            }
-            if (document.startViewTransition) document.startViewTransition(apply);
-            else apply();
-        }
-        modeButtons.forEach(function (btn, index) {
-            btn.addEventListener('click', function () { setMode(index === 0); });
-        });
-
         // The menu shows where the visit came from: Home, or Projects.
         (function () {
             const from = new URLSearchParams(window.location.search).get('from');
-            const home = from === 'home' || (!from && /bb(dark)?\\.html/.test(document.referrer.toLowerCase()));
+            const home = from === 'home' || (!from && /\\/(?:bb(?:dark)?\\.html)?$/i.test(new URL(document.referrer || location.href).pathname));
             document.getElementById(home ? 'nav-home' : 'nav-projects').classList.add('nav-item-active');
         })();
 
@@ -705,12 +694,13 @@ ${M_BEE}
     <script src="scripts/case-read-aloud.js"></script>
     <script src="stickers/stickers.js"></script>
     <script src="scripts/sticker.js" data-set="${p.stickers}" data-count="6"></script>
+    <script src="scripts/theme-toggle.js"></script>
 </body>
 </html>
 `;
 }
 
-// Phone pages, in the style of the phone homepage (portfolio-mobile-light/dark.html and
+// Phone pages, in the style of the phone homepage (portfolio-mobile-light/dark and
 // mobile.css), with Back pinned top left and the moon/sun switch top right (scripts/mobile-page.js
 // changes mode in place). Every project in the homepage list gets one, under its name from
 // that list (its one-line description stays on the homepage only):
@@ -734,23 +724,32 @@ const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const LEFT_ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const RIGHT_ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const PAUSE = '<div class="m-pause" aria-hidden="true"></div>\n';
-const both = name => ({ light: name + '.html', dark: name + 'Dark.html' });
+const both = name => ({ light: '/' + name, dark: '/' + name + 'Dark' });
 // A link or image that follows the mode: href/src for this mode, the other in data-*.
 const modal = (attr, pair, dark) => `${attr}="${dark ? pair.dark : pair.light}" data-light="${pair.light}" data-dark="${pair.dark}"`;
 const textOf = s => s.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 function mobileShell({ title, dark, pages, back, body, scripts, extraHead = '', bodyClass = '' }) {
+    const titles = {
+        Clostra: 'A product design project for Clostra, a platform for sharing with close friends.',
+        'Crop Care': 'A product design project for Crop Care, an app that helps people identify plant health issues.',
+        InForm: 'A product design project for InForm, a diabetes management app for logging glucose and meals.',
+        Lign: 'A product design project for Lign, a personalised transport service for schools and workplaces.',
+        Roster: 'A product design project for Roster, a platform for managing people and their schedules.'
+    };
+    const pageTitle = `${title} | Bright Blankson`;
+    const description = titles[title] || `A product design project by Bright Blankson, a product designer from Accra, Ghana.`;
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${esc(title)} - PortoBlknszzz</title>
-    <meta name="description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <title>${esc(pageTitle)}</title>
+    <meta name="description" content="${esc(description)}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akornor Blankson">
-    <meta property="og:title" content="Akornor Blankson, Product Designer">
-    <meta property="og:description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <meta property="og:title" content="${esc(pageTitle)}">
+    <meta property="og:description" content="${esc(description)}">
     <meta property="og:image" content="https://akornor.org/share-card.jpg?v=20261208">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -820,7 +819,7 @@ const M_BEE = `    <footer class="bee-end" aria-hidden="true" data-sticker-avoid
             <path class="bee-z bee-z-3" d="M85 -10 h5.2 L85 -4.8 h5.2"/>
         </svg>
     </footer>`;
-const TO_HOME = { label: 'Projects', pair: { light: 'portfolio-mobile-light.html#projects', dark: 'portfolio-mobile-dark.html#projects' } };
+const TO_HOME = { label: 'Projects', pair: { light: '/portfolio-mobile-light#projects', dark: '/portfolio-mobile-dark#projects' } };
 
 // One element from a hand-written page: from its opening tag to the matching close.
 function element(html, startTag) {
@@ -945,7 +944,7 @@ function mobileStudyPage(entry, dark) {
         </div>
 ${html}`;
     return mobileShell({
-        title: c.title, dark, pages: both(entry.studyFile),
+        title: c.name, dark, pages: both(entry.studyFile),
         back: { label: entry.home, pair: both(entry.file) },
         body,
         scripts: `    <script src="scripts/case-read-aloud.js"></script>
@@ -955,8 +954,8 @@ ${html}`;
 }
 
 const write = (name, html) => { fs.writeFileSync(path.join(ROOT, name), html); console.log('wrote ' + name); };
+for (const key of Object.keys(PAGES)) write(PAGES[key].file + '.html', page(key));
 for (const dark of [false, true]) {
-    for (const key of Object.keys(PAGES)) write(PAGES[key].file + (dark ? 'Dark' : '') + '.html', page(key, dark));
     for (const entry of PHONE) {
         if (entry.crew) { write(entry.file + (dark ? 'Dark' : '') + '.html', mobileCrewPage(entry, dark)); continue; }
         write(entry.file + (dark ? 'Dark' : '') + '.html', mobileProjectPage(entry, dark));

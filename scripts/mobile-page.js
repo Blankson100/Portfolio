@@ -18,6 +18,11 @@
             const dark = !body.classList.contains('dark-mode');
             function apply() {
                 body.classList.toggle('dark-mode', dark);
+                try {
+                    localStorage.setItem('theme-preference', dark ? 'dark' : 'light');
+                } catch (error) {
+                    console.warn('Unable to save the theme preference.', error);
+                }
                 btn.innerHTML = dark ? ICON.sun : ICON.moon;
                 btn.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' mode');
                 document.querySelectorAll('a[data-light]').forEach(function (a) { a.setAttribute('href', dark ? a.dataset.dark : a.dataset.light); });
@@ -47,8 +52,9 @@
 
     if (back) {
         back.addEventListener('click', function (e) {
-            const from = document.referrer.split(/[?#]/)[0].split('/').pop();
-            if (from && from === back.getAttribute('href').split('#')[0]) { e.preventDefault(); history.back(); }
+            const from = document.referrer ? new URL(document.referrer).pathname.replace(/\/+$/, '') : '';
+            const target = new URL(back.getAttribute('href'), location.href).pathname.replace(/\/+$/, '');
+            if (from && from === target) { e.preventDefault(); history.back(); }
         });
     }
 
