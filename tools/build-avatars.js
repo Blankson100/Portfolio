@@ -297,9 +297,9 @@ V['harmattan'] = svg({
     top: `<g clip-path="url(#scarf)" stroke="none">${Array.from({ length: 14 }, (_, i) => `<rect x="${352 + i * 30}" y="980" width="30" height="300" fill="${['#F2C14E', '#1E8449', '#F2C14E', '#C0392B'][i % 4]}"/>`).join('')}
 <path d="M350,1040 H760 M350,1092 H760 M600,1150 H760 M600,1200 H760" stroke="#000" stroke-width="6"/></g>
 <path d="M372,1002 C450,1060 625,1060 700,995 L708,1072 C625,1135 450,1135 366,1078 Z" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M610,1080 L700,1075 L735,1250 L640,1258 Z" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
-    body: `${['M120,470 C180,440 230,500 290,470', 'M140,560 C190,535 230,585 275,560', 'M110,800 C170,770 220,830 280,800', 'M820,470 C880,440 930,500 975,470', 'M840,620 C890,595 930,645 970,620', 'M830,780 C890,750 940,810 975,780']
-        .map((d, i) => anim(`<path d="${d}" fill="none" stroke="#B08A55" stroke-width="8" stroke-opacity=".75"/>`, `animation:drift ${(4.5 + (i % 3) * 0.7).toFixed(1)}s ease-in-out -${(i * 1.3).toFixed(1)}s infinite`)).join('')}`,
+<path d="M610,1080 L700,1075 L735,1250 L640,1258 Z" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke-linecap="round" stroke-linejoin="round">${['M120,470 C180,440 230,500 290,470', 'M140,560 C190,535 230,585 275,560', 'M110,800 C170,770 220,830 280,800', 'M820,470 C880,440 930,500 975,470', 'M840,620 C890,595 930,645 970,620', 'M830,780 C890,750 940,810 975,780']
+        .map((d, i) => anim(`<path d="${d}" fill="none" stroke="#B08A55" stroke-width="8" stroke-opacity=".75"/>`, `animation:drift ${(4.5 + (i % 3) * 0.7).toFixed(1)}s ease-in-out -${(i * 1.3).toFixed(1)}s infinite`)).join('')}</g>`,
 });
 
 // Asleep: eyes painted shut (precise, no wobble), moon and stars. The Zzz lives in the

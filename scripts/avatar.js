@@ -16,6 +16,9 @@
     const SLEEP_FROM = 23;
     const SLEEP_UNTIL = 6;
     const params = new URLSearchParams(window.location.search);
+    // Bump when generated overlay SVGs change; browsers cache them for a day.
+    const AVATAR_ASSET_VERSION = '2';
+    const avatarAsset = name => 'avatar/' + name + '.svg?v=' + AVATAR_ASSET_VERSION;
 
     function cityNow() {
         const override = params.get('avatarDate');
@@ -220,7 +223,7 @@
         if (asleep) return;
         bases.forEach(function (base) {
             const img = document.createElement('img');
-            img.src = 'avatar/wink.svg';
+            img.src = avatarAsset('wink');
             img.alt = '';
             img.className = base.className;
             img.style.cssText = 'position:absolute;inset:0;pointer-events:none';
@@ -246,7 +249,7 @@
             let after = base;
             layers.forEach(function (name) {
                 const img = document.createElement('img');
-                img.src = 'avatar/' + name + '.svg';
+                img.src = avatarAsset(name);
                 img.alt = '';
                 img.className = base.className + ' avatar-layer';
                 img.style.cssText = 'position:absolute;inset:0;pointer-events:none';
@@ -289,7 +292,7 @@
     });
 
     if (nudgeHere) {
-        new Image().src = 'avatar/wink.svg';
+        new Image().src = avatarAsset('wink');
         setTimeout(stillHere, params.has('avatarStill') ? 3000 : 5 * 60 * 1000);
     }
 })();
