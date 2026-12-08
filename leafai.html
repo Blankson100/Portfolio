@@ -3,12 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LeafAI - PortoBlknszzz</title>
-    <meta name="description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <script>
+    (function () {
+        var theme;
+        try { theme = localStorage.getItem("theme-preference"); }
+        catch (error) { console.warn("Unable to read the saved theme preference.", error); }
+        if (theme !== "dark" && theme !== "light") {
+            theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+    })();
+    </script>
+<title>Crop Care | Bright Blankson</title>
+    <meta name="description" content="A product design project for Crop Care, an app that helps people identify plant health issues and take action.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akornor Blankson">
-    <meta property="og:title" content="Akornor Blankson, Product Designer">
-    <meta property="og:description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <meta property="og:title" content="Crop Care | Bright Blankson">
+    <meta property="og:description" content="A product design project for Crop Care, an app that helps people identify plant health issues and take action.">
     <meta property="og:image" content="https://akornor.org/share-card.jpg?v=20261208">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -337,8 +348,295 @@
             border-bottom: none;
         }
     </style>
+    <link rel="stylesheet" href="bbdark.css">
+
+    <style data-theme="dark">
+
+
+
+        body.dark-mode{
+            background-color: #000000;
+            color: #f5f5f5;
+        }
+        body.dark-mode #content{
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        body.dark-mode .project-page-container{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            margin: 0;
+            margin-top: 90px;
+            margin-bottom: 100px;
+            flex: 1;
+        }
+        body.dark-mode .hero-title-standalone{
+            font-family: Satoshi, sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 24px;
+            color: #f5f5f5;
+            text-align: left;
+            margin: 0 0 16px 0;
+        }
+        body.dark-mode .project-layout{
+            width: 100%;
+        }
+        body.dark-mode .project-sidebar{
+            width: 140px;
+            position: fixed;
+            left: 70px;
+            top: 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        body.dark-mode .project-sidebar a{
+            font-family: Satoshi, sans-serif;
+            font-size: 15px;
+            color: #777777;
+            text-decoration: none;
+            transition: color 0.3s var(--transition-easing);
+        }
+        body.dark-mode .project-sidebar a:hover, body.dark-mode .project-sidebar a.active{
+            color: #f5f5f5;
+        }
+        body.dark-mode .project-main{
+            width: 602px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        body.dark-mode .project-hero{
+            width: 602px;
+            height: 431px;
+            background: transparent;
+            border-radius: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        body.dark-mode .back-button{
+            width: auto;
+            height: 24px;
+            background: none;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            margin: 0 0 4px 0;
+            font-size: 15px;
+            line-height: 24px;
+            font-weight: 400;
+            font-family: Satoshi, sans-serif;
+            color: #777777;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 6px;
+            transition: color 0.3s var(--transition-easing);
+        }
+        body.dark-mode .back-button:hover{
+            color: #f5f5f5;
+        }
+        body.dark-mode .back-button svg{
+            flex-shrink: 0;
+        }
+        body.dark-mode .project-hero-inner{
+            width: 100%;
+            height: 100%;
+            border-radius: 42px;
+            overflow: hidden;
+        }
+        body.dark-mode .project-hero-inner img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        body.dark-mode .toc-section{
+            width: 100%;
+            margin-bottom: 16px;
+            scroll-margin-top: 110px;
+        }
+        body.dark-mode .toc-heading{
+            font-family: Satoshi, sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #f5f5f5;
+            margin: 0 0 4px 0;
+        }
+        body.dark-mode .toc-content p{
+            font-family: Satoshi, sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #aaaaaa;
+            margin: 0 0 16px 0;
+        }
+        body.dark-mode .toc-content p:last-child{
+            margin-bottom: 0;
+        }
+        body.dark-mode .chg-card{
+            position: absolute;
+            left: 0;
+            top: 26px;
+            width: 602px;
+            height: 304px;
+            background: #2D2D2D;
+            border-radius: 32px;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+        body.dark-mode .chg-inner{
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #161616;
+            border-radius: 28px;
+            border: 1px solid #1C1C1C;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        body.dark-mode .cropcare-cloud-box{
+            position: relative;
+            width: 602px;
+            height: 170px;
+            border-radius: 32px;
+            overflow: hidden;
+        }
+        body.dark-mode .cropcare-cloud-box img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        body.dark-mode .cta-compact{
+            position: absolute;
+            left: 32px;
+            top: 26px;
+            width: 250px;
+            height: 119px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 0;
+        }
+        body.dark-mode .cta-compact-text{
+            width: 250px;
+            height: 66px;
+            font-family: Satoshi, sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 22px;
+            letter-spacing: 0;
+            color: #FFFFFF;
+            text-align: left;
+            margin: 0;
+        }
+        body.dark-mode .cta-compact-btn{
+            width: 173px;
+            height: 42px;
+            box-sizing: border-box;
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 11px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Satoshi, sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 20px;
+            letter-spacing: 0;
+            color: #000000;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        body.dark-mode .navbar ul li a{
+            color: #f5f5f5;
+        }
+        body.dark-mode .mode-btn.active{
+            background: #000000 !important;
+            border-radius: 50%;
+        }
+        body.dark-mode .footer{
+            background: #252525;
+            color: #f5f5f5;
+        }
+        body.dark-mode .time-location-display{
+            color: #f5f5f5;
+        }
+        body.dark-mode .see-how-title{
+            font-size: 18px;
+            color: #f5f5f5;
+            font-family: Satoshi, sans-serif;
+            font-weight: 700;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        body.dark-mode .see-how-desc{
+            font-size: 16px;
+            color: #BDBDBD;
+            font-family: Satoshi, sans-serif;
+            font-weight: 400;
+            margin-bottom: 0;
+            text-align: left;
+            line-height: 1.7;
+        }
+        /* Paragraphs inside "See how it works" */
+        body.dark-mode .see-how-desc p{
+            margin: 0 0 14px 0;
+        }
+        body.dark-mode .see-how-desc p:last-child{
+            margin-bottom: 0;
+        }
+        /* Challenges table: same look, but the rows grow to fit their text */
+        body.dark-mode .chg-card.chg-auto{
+            position: relative;
+            top: auto;
+            left: auto;
+            height: auto;
+        }
+        body.dark-mode .chg-grid{
+            height: auto;
+            display: grid;
+            grid-template-columns: 297px 1fr;
+        }
+        body.dark-mode .chg-cell{
+            padding: 15px 10px;
+            background: #161616;
+            border-bottom: 0.5px solid #2D2D2D;
+            color: #FFFFFF;
+            font-family: Satoshi, sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 22px;
+            letter-spacing: -0.48px;
+        }
+        body.dark-mode .chg-cell.chg-head{
+            background: #2D2D2D;
+            border-bottom: none;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-weight: 510;
+            font-size: 12px;
+            line-height: 14px;
+            letter-spacing: 0;
+        }
+        body.dark-mode .chg-grid .chg-cell:nth-last-child(-n+2){
+            border-bottom: none;
+        }
+
+</style>
 </head>
 <body>
+    <script>document.body.classList.toggle("dark-mode", document.documentElement.dataset.theme === "dark");</script>
     <div class="grad-blur" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><span class="grad-blur-grain"></span></div>
         <!-- Modal for enlarged Frame 360.svg image -->
         <div id="frame360-modal" class="modal" onclick="closeModal()">
@@ -350,13 +648,13 @@
         <div class="mode-container">
             <button class="mode-btn" title="Dark Mode"><img src="Darkmode.svg" alt="Dark"></button>
             <button class="mode-btn" title="Light Mode"><img src="BrightMode.svg" alt="Light"></button>
-        </div>
+        </div><script>(function(){var b=document.querySelectorAll('.mode-btn');var d=document.documentElement.dataset.theme==='dark';if(b[0])b[0].classList.toggle('active',d);if(b[1])b[1].classList.toggle('active',!d);})();</script>
     </div>
     <nav class="navbar">
         <ul class="nav-menu">
-            <li id="nav-home"><a href="BB.html">Home</a></li>
-            <li id="nav-projects"><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
+            <li id="nav-home"><a href="/">Home</a></li>
+            <li id="nav-projects"><a href="/projects">Projects</a></li>
+            <li><a href="/about">About</a></li>
         </ul>
     </nav>
     <div id="content">
@@ -374,7 +672,7 @@
                 <div class="project-main">
             <h1 class="hero-title-standalone">Crop Care</h1>
             <div class="project-hero">
-                <div class="project-hero-inner"><img src="web/ProtoHand lightLeaf.webp" alt="Plant Ai: Crop Care"></div>
+                <div class="project-hero-inner"><img src="web/ProtoHand lightLeaf.webp" data-theme-light="web/ProtoHand lightLeaf.webp" data-theme-dark="web/ProtoHand DarkLeaf.webp" alt="Plant Ai: Crop Care"></div>
             </div>
 
             <div class="toc-section" id="introduction">
@@ -480,10 +778,10 @@
 
             <div class="toc-section" id="whats-next">
                 <div class="cropcare-cloud-box">
-                    <img loading="lazy" decoding="async" src="web/crop card cloud.webp" alt="Crop Care">
+                    <img loading="lazy" decoding="async" src="web/crop card cloud.webp" data-theme-light="web/crop card cloud.webp" data-theme-dark="web/Crop Card cloud dark.webp" alt="Crop Care">
                     <div class="cta-compact">
                         <p class="cta-compact-text">Explore the complete research, design process, and iterations behind plant AI.</p>
-                        <a class="cta-compact-btn" href="cropcare-case-study.html">View Full Case Study</a>
+                        <a class="cta-compact-btn" href="/cropcare-case-study">View Full Case Study</a>
                     </div>
                 </div>
             </div>
@@ -535,9 +833,9 @@
             const params = new URLSearchParams(window.location.search);
             const from = params.get('from');
             if (from === 'home') {
-                window.location.href = 'BB.html';
+                window.location.href = '/';
             } else {
-                window.location.href = 'projects.html';
+                window.location.href = '/projects';
             }
         }
     </script>
@@ -562,8 +860,8 @@
 
                 const params = new URLSearchParams(window.location.search);
                 const from = params.get('from') || 'projects';
-                if (index === 0) window.fadeNavigate('leafaiDark.html?from=' + from);
-                else if (index === 1) window.fadeNavigate('leafai.html?from=' + from);
+                if (index === 0) window.fadeNavigate('/leafai?from=' + from);
+                else if (index === 1) window.fadeNavigate('/leafai?from=' + from);
             });
         });
     </script>
@@ -584,7 +882,7 @@
                 navProjects.classList.add('nav-item-active');
             } else {
                 const referrer = document.referrer.toLowerCase();
-                if (referrer.includes('bb.html') || referrer.includes('bbdark.html')) {
+                if (referrer.includes('/') || referrer.includes('/')) {
                     navHome.classList.add('nav-item-active');
                 } else {
                     navProjects.classList.add('nav-item-active');
@@ -638,5 +936,6 @@
     <script src="stickers/stickers.js"></script>
     <script src="scripts/sticker.js" data-set="cropcare" data-count="6"></script>
     <script src="scripts/notebook-row.js"></script>
+    <script src="scripts/theme-toggle.js"></script>
 </body>
 </html>

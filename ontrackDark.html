@@ -5,12 +5,12 @@
     <style>
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OnTrack - PortoBlknszzz</title>
-    <meta name="description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <title>OnTrack | Bright Blankson</title>
+    <meta name="description" content="A product design project for OnTrack, a diabetes management app for logging glucose and meals.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akornor Blankson">
-    <meta property="og:title" content="Akornor Blankson, Product Designer">
-    <meta property="og:description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <meta property="og:title" content="OnTrack | Bright Blankson">
+    <meta property="og:description" content="A product design project for OnTrack, a diabetes management app for logging glucose and meals.">
     <meta property="og:image" content="https://akornor.org/share-card.jpg?v=20261208">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -316,9 +316,9 @@
     </div>
     <nav class="navbar">
         <ul class="nav-menu">
-            <li id="nav-home"><a href="BBDark.html">Home</a></li>
-            <li id="nav-projects"><a href="projectsDark.html">Projects</a></li>
-            <li><a href="aboutDark.html">About</a></li>
+            <li id="nav-home"><a href="/">Home</a></li>
+            <li id="nav-projects"><a href="/projects">Projects</a></li>
+            <li><a href="/about">About</a></li>
         </ul>
     </nav>
     <div id="content">
@@ -436,7 +436,7 @@
                     <img loading="lazy" decoding="async" src="web/OnTrack Card.webp" alt="OnTrack">
                     <div class="cta-compact">
                         <p class="cta-compact-text">Explore the complete research, design process, and iterations behind OnTrack.</p>
-                        <a class="cta-compact-btn" href="ontrack-case-studyDark.html">View Full Case Study</a>
+                        <a class="cta-compact-btn" href="/ontrack-case-study">View Full Case Study</a>
                     </div>
                 </div>
             </div>
@@ -488,7 +488,7 @@
                 document.getElementById('nav-projects').classList.add('nav-item-active');
             } else {
                 const referrer = document.referrer.toLowerCase();
-                if (referrer.includes('bb.html') || referrer.includes('bbdark.html')) {
+                if (referrer.includes('/') || referrer.includes('/')) {
                     document.getElementById('nav-home').classList.add('nav-item-active');
                 } else {
                     document.getElementById('nav-projects').classList.add('nav-item-active');
@@ -556,9 +556,9 @@
             const params = new URLSearchParams(window.location.search);
             const from = params.get('from');
             if (from === 'home') {
-                window.location.href = 'BBDark.html';
+                window.location.href = '/';
             } else {
-                window.location.href = 'projectsDark.html';
+                window.location.href = '/projects';
             }
         }
 
@@ -575,9 +575,9 @@
                 const scrollY = window.scrollY || document.documentElement.scrollTop;
                 setTimeout(() => {
                     if(index === 0) {
-                        window.location.href = 'ontrackDark.html?from=' + fromParam + '&scrollY=' + scrollY;
+                        window.location.href = '/ontrack?from=' + fromParam + '&scrollY=' + scrollY;
                     } else if(index === 1) {
-                        window.location.href = 'ontrack.html?from=' + fromParam + '&scrollY=' + scrollY;
+                        window.location.href = '/ontrack?from=' + fromParam + '&scrollY=' + scrollY;
                     }
                 }, 100);
             });

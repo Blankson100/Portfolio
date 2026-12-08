@@ -3,12 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - PortoBlknszzz</title>
-    <meta name="description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <script>
+    (function () {
+        var theme;
+        try { theme = localStorage.getItem("theme-preference"); }
+        catch (error) { console.warn("Unable to read the saved theme preference.", error); }
+        if (theme !== "dark" && theme !== "light") {
+            theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+    })();
+    </script>
+<title>Projects | Bright Blankson</title>
+    <meta name="description" content="Selected product design projects by Bright Blankson, a product designer from Accra, Ghana.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akornor Blankson">
-    <meta property="og:title" content="Akornor Blankson, Product Designer">
-    <meta property="og:description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <meta property="og:title" content="Projects | Bright Blankson">
+    <meta property="og:description" content="Selected product design projects by Bright Blankson, a product designer from Accra, Ghana.">
     <meta property="og:image" content="https://akornor.org/share-card.jpg?v=20261208">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -216,21 +227,204 @@
             box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
         }
     </style>
+    <link rel="stylesheet" href="bbdark.css">
+
+    <style data-theme="dark">
+
+        body.dark-mode #content{
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        body.dark-mode .projects-container{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin: 0 auto;
+            margin-top: 90px;
+            margin-bottom: 100px;
+            flex: 1;
+        }
+        body.dark-mode .projects-grid{
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        body.dark-mode .project-card{
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            cursor: pointer;
+            width: 360px;
+            height: 288px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+        body.dark-mode .project-row .leafAi, body.dark-mode .project-row .Lign{
+            width: 360px;
+            height: 288px;
+            border-radius: 30px;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        body.dark-mode .project-row .leafAi .grid-container, body.dark-mode .project-row .Lign .grid-container{
+            width: 348px;
+            height: 276px;
+            border-radius: 24px;
+            padding: 0;
+            box-sizing: border-box;
+            margin: 0;
+        }
+        body.dark-mode .project-card-inner{
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+        }
+        body.dark-mode .project-row:nth-child(3) .project-card{
+            background: #F7DC83;
+        }
+        body.dark-mode .project-row:nth-child(3) .project-card-inner{
+            border: 1.2px solid #FFFFFF;
+        }
+        body.dark-mode .project-row:nth-child(4) .project-card{
+            background: #AD6100;
+        }
+        body.dark-mode .project-row:nth-child(4) .project-card-inner{
+            border: 1.2px solid #FFC77F;
+        }
+        body.dark-mode .project-row:nth-child(5) .project-card{
+            background: #B8CCFF;
+        }
+        body.dark-mode .project-row:nth-child(5) .project-card-inner{
+            border: 1.2px solid #406BD7;
+        }
+        body.dark-mode .cursor-tooltip{
+            position: fixed;
+            pointer-events: none;
+            background: rgba(11, 11, 11, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-family: Satoshi, 'Segoe UI', Roboto, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.45s var(--transition-easing);
+            z-index: 9999;
+        }
+        body.dark-mode .cursor-tooltip.visible{
+            opacity: 1;
+        }
+        body.dark-mode .project-description-box{
+            width: 346px;
+            min-height: 288px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+        }
+        body.dark-mode .project-description-box p{
+            font-size: 18px;
+            color: #b0b0b0;
+            line-height: 1.6;
+            font-family: Satoshi, sans-serif;
+            font-weight: 300;
+            text-align: left;
+            margin: 0;
+        }
+        body.dark-mode .project-name{
+            font-size: 25px;
+            font-weight: 500;
+            font-family: Satoshi, sans-serif;
+            color: #e9e9e9;
+            margin: 0 0 5px 0;
+        }
+        body.dark-mode .projects-section{
+            width: 100%;
+            max-width: 730px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-start;
+            position: relative;
+        }
+        body.dark-mode .project-row{
+            display: flex;
+            gap: 24px;
+            width: 729.6px;
+            height: 288px;
+            position: relative;
+            border-radius: 36px;
+            transition: all 0.6s var(--transition-easing);
+            justify-content: center;
+            align-items: flex-start;
+            cursor: pointer;
+        }
+        body.dark-mode a.project-row{
+            text-decoration: none;
+            color: inherit;
+        }
+        body.dark-mode .project-row::before{
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: calc(100% + 12px);
+            height: calc(100% + 12px);
+            background: #252525;
+            border-radius: 36px;
+            opacity: 0;
+            transition: opacity 0.6s var(--transition-easing);
+            pointer-events: none;
+            z-index: 1;
+        }
+        body.dark-mode .project-row:hover::before{
+            opacity: 1;
+        }
+        body.dark-mode .project-row > *{
+            position: relative;
+            z-index: 2;
+        }
+        body.dark-mode .projects-btn{
+            width: 162px;
+            height: 60px;
+            background-color: #4C4C4C;
+            border: none;
+            border-radius: 0 100px 100px 0;
+            font-size: 16px;
+            font-weight: 300;
+            font-family: "Google Sans", sans-serif;
+            color: #BDBDBD;
+            cursor: pointer;
+        }
+
+</style>
 </head>
 <body>
+    <script>document.body.classList.toggle("dark-mode", document.documentElement.dataset.theme === "dark");</script>
     <div class="grad-blur" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><span class="grad-blur-grain"></span></div>
     <div class="time-location-display" id="time-location"></div>
     <div class="right-pill">
         <div class="mode-container">
             <button class="mode-btn" title="Dark Mode"><img src="Darkmode.svg" alt="Dark"></button>
             <button class="mode-btn" title="Light Mode"><img src="BrightMode.svg" alt="Light"></button>
-        </div>
+        </div><script>(function(){var b=document.querySelectorAll('.mode-btn');var d=document.documentElement.dataset.theme==='dark';if(b[0])b[0].classList.toggle('active',d);if(b[1])b[1].classList.toggle('active',!d);})();</script>
     </div>
     <nav class="navbar">
         <ul class="nav-menu">
-            <li><a href="BB.html">Home</a></li>
-            <li class="nav-item-active"><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
+            <li><a href="/">Home</a></li>
+            <li class="nav-item-active"><a href="/projects">Projects</a></li>
+            <li><a href="/about">About</a></li>
         </ul>
     </nav>
     <div id="content">
@@ -240,7 +434,7 @@
             <div class="projects-section">
                 <button class="projects-btn">Projects</button>
                 <div class="projects-grid">
-                <a href="leafai.html?from=projects" class="project-row" data-project="Crop Care" style="text-decoration: none; color: inherit;">
+                <a href="/leafai?from=projects" class="project-row" data-project="Crop Care" style="text-decoration: none; color: inherit;">
                 <div class="leafAi" style="text-decoration: none;">
                     <div class="grid-container"></div>
                 </div>
@@ -249,7 +443,7 @@
                     <p>Crop Care is a smart mobile app that uses AI to detect plant diseases from leaf images. Just snap a photo, get an instant diagnosis, and receive treatment tips that help you protect crops, reduce losses, and boost yields with ease.</p>
                 </div>
                 </a>
-                <a href="LignTransport.html?from=projects" class="project-row" data-project="Lign" style="text-decoration: none; color: inherit;">
+                <a href="/lign-transport?from=projects" class="project-row" data-project="Lign" style="text-decoration: none; color: inherit;">
                 <div class="Lign" style="text-decoration: none;">
                     <div class="grid-container"></div>
                 </div>
@@ -258,7 +452,7 @@
                     <p>Lign is a multi-modal transport platform that helps schools, hospitals, and organisations manage their fleets digitally. Track buses in real time, book seats, buy tickets in bulk, and never miss a ride again, all in one app.</p>
                 </div>
                 </a>
-                <a href="clostra.html?from=projects" class="project-row" data-project="Clostra" style="text-decoration: none; color: inherit;">
+                <a href="/clostra?from=projects" class="project-row" data-project="Clostra" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
                     <div class="project-card-inner" style="background-image: url('web/Bees Project.webp'); background-size: cover; background-position: center;">
                     </div>
@@ -268,7 +462,7 @@
                     <p>A secure digital escrow platform designed to protect both parties by holding funds safely and releasing them only when all agreed conditions have been successfully fulfilled. Built for trust, transparency, and seamless transactions.</p>
                 </div>
                 </a>
-                <a href="roster.html?from=projects" class="project-row" data-project="Roster" style="text-decoration: none; color: inherit;">
+                <a href="/roster?from=projects" class="project-row" data-project="Roster" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
                     <div class="project-card-inner" style="background-image: url('Frame 80.svg'); background-size: cover; background-position: center;">
                     </div>
@@ -278,7 +472,7 @@
                     <p>An invite-only network where verified professionals share work, job opportunities, and connect in a trusted, private community, with no public profiles or algorithms.</p>
                 </div>
                 </a>
-                <a href="ontrack.html?from=projects" class="project-row" data-project="On Track" style="text-decoration: none; color: inherit;">
+                <a href="/ontrack?from=projects" class="project-row" data-project="On Track" style="text-decoration: none; color: inherit;">
                 <div class="project-card">
                     <div class="project-card-inner" style="background-image: url('web/OnTrack run.webp'); background-size: cover; background-position: center;">
                     </div>
@@ -426,13 +620,14 @@
                 this.classList.add('active');
                 
                 const scrollY = window.scrollY || document.documentElement.scrollTop;
-                if (index === 0) window.fadeNavigate('projectsDark.html?scrollY=' + scrollY);
-                else if (index === 1) window.fadeNavigate('projects.html?scrollY=' + scrollY);
+                if (index === 0) window.fadeNavigate('/projects?scrollY=' + scrollY);
+                else if (index === 1) window.fadeNavigate('/projects?scrollY=' + scrollY);
             });
         });
 
     </script>
     <script src="stickers/stickers.js"></script>
     <script src="scripts/sticker.js" data-set="projects" data-count="6"></script>
+    <script src="scripts/theme-toggle.js"></script>
 </body>
 </html>

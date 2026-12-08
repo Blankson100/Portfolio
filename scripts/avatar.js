@@ -215,7 +215,7 @@
 
     // After 5 minutes on Home, About or the phone page: a nudge with a wink, then a pointer
     // to the socials. (?avatarStill triggers it after 3s.)
-    const nudgeHere = /\/((bb|about)(dark)?|portfolio-mobile-(light|dark))\.html$/i.test(window.location.pathname);
+    const nudgeHere = /^\/(?:|about|portfolio-mobile-(light|dark)(?:\.html)?)\/?$/i.test(window.location.pathname);
     const STILL_HERE = { kind: 'wish', text: 'Hey, you still here? Be a moving man' };
     const SOCIALS = { kind: 'wish', text: 'Text me on my socials' };
 

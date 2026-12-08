@@ -3,12 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akornor Blankson | Product Designer in Accra, Ghana</title>
-    <meta name="description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <script>
+    (function () {
+        var theme;
+        try { theme = localStorage.getItem("theme-preference"); }
+        catch (error) { console.warn("Unable to read the saved theme preference.", error); }
+        if (theme !== "dark" && theme !== "light") {
+            theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+    })();
+    </script>
+<title>Bright Blankson | Product Designer</title>
+    <meta name="description" content="Product designer from Accra, Ghana, creating products that make sense the very first time you use them.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akornor Blankson">
-    <meta property="og:title" content="Akornor Blankson, Product Designer">
-    <meta property="og:description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <meta property="og:title" content="Bright Blankson | Product Designer">
+    <meta property="og:description" content="Product designer from Accra, Ghana, creating products that make sense the very first time you use them.">
     <meta property="og:image" content="https://akornor.org/share-card.jpg?v=20261208">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -52,20 +63,48 @@
             opacity: 1;
         }
     </style>
+    <link rel="stylesheet" href="bbdark.css">
+
+    <style data-theme="dark">
+
+        body.dark-mode .cursor-tooltip{
+            position: fixed;
+            pointer-events: none;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(11, 11, 11, 0.2);
+            color: #0b0b0b;
+            font-family: Satoshi, 'Segoe UI', Roboto, Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.45s var(--transition-easing);
+            z-index: 9999;
+            transform: translate(14px, 14px);
+        }
+        body.dark-mode .cursor-tooltip.visible{
+            opacity: 1;
+        }
+
+</style>
 </head>
 <body>
+    <script>document.body.classList.toggle("dark-mode", document.documentElement.dataset.theme === "dark");</script>
     <div class="time-location-display" id="time-location"></div>
     <div class="right-pill">
         <div class="mode-container">
             <button class="mode-btn" title="Dark Mode"><img src="Darkmode.svg" alt="Dark"></button>
             <button class="mode-btn active" title="Light Mode"><img src="BrightMode.svg" alt="Light"></button>
-        </div>
+        </div><script>(function(){var b=document.querySelectorAll('.mode-btn');var d=document.documentElement.dataset.theme==='dark';if(b[0])b[0].classList.toggle('active',d);if(b[1])b[1].classList.toggle('active',!d);})();</script>
     </div>
     <nav class="navbar">
         <ul class="nav-menu">
-            <li class="nav-item-active"><a href="BB.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
+            <li class="nav-item-active"><a href="/">Home</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/about">About</a></li>
         </ul>
     </nav>
     <div id="content">
@@ -97,13 +136,13 @@
 
                             <div class="featured-content-box">
                                 <div class="grid-container">
-                                    <a href="leafai.html?from=home" class="leafAi" data-project="Crop Care" style="text-decoration: none;">
+                                    <a href="/leafai?from=home" class="leafAi" data-project="Crop Care" style="text-decoration: none;">
                                         <div class="grid-container"></div>
                                     </a>
-                                    <a href="LignTransport.html?from=home" class="Lign" data-project="Lign" style="text-decoration: none;">
+                                    <a href="/lign-transport?from=home" class="Lign" data-project="Lign" style="text-decoration: none;">
                                         <div class="grid-container"></div>
                                     </a>
-                                    <a href="clostra.html?from=home" class="IncFig" data-project="Clostra" style="text-decoration: none;">
+                                    <a href="/clostra?from=home" class="IncFig" data-project="Clostra" style="text-decoration: none;">
                                         <div class="grid-container"></div>
                                     </a>
                                 </div>
@@ -236,9 +275,9 @@
                 
                 const scrollY = window.scrollY || document.documentElement.scrollTop;
                 if(index === 0) {
-                    window.fadeNavigate('BBDark.html?scrollY=' + scrollY);
+                    window.fadeNavigate('/?scrollY=' + scrollY);
                 } else if(index === 1) {
-                    window.fadeNavigate('BB.html?scrollY=' + scrollY);
+                    window.fadeNavigate('/?scrollY=' + scrollY);
                 }
             });
         });
@@ -246,5 +285,6 @@
     <script src="scripts/avatar.js"></script>
     <script src="stickers/stickers.js"></script>
     <script src="scripts/sticker.js" data-set="ghana world world"></script>
+    <script src="scripts/theme-toggle.js"></script>
 </body>
 </html>

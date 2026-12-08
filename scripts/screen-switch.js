@@ -1,84 +1,127 @@
-// Phones always get the phone pages and computers the computer pages, whichever link was
-// opened: each page knows its partner (same project, same light or dark) and switches to it
-// when the screen is on the other side of 700px, the same line index.html uses. It also
-// switches the moment the window crosses that line (e.g. Chrome's phone mode). Loaded in
-// <head>, before anything is drawn.
+// Keep desktop pages on the wide layout and switch to the matching mobile page below 700px.
 (function () {
-    // computer page: phone page (light names; the Dark versions pair up the same way)
-    const PAIRS = {
-        'BB.html': 'portfolio-mobile-light.html',
-        'projects.html': 'portfolio-mobile-light.html#projects',
-        'leafai.html': 'cropcare-mobile.html',
-        'ontrack.html': 'inform-mobile.html',
-        'LignTransport.html': 'lign-transport-mobile.html',
-        'clostra.html': 'clostra-mobile.html',
-        'roster.html': 'roster-mobile.html',
-        'cropcare-case-study.html': 'cropcare-case-study-mobile.html',
-        'ontrack-case-study.html': 'inform-case-study-mobile.html',
-        'lign-case-study.html': 'lign-case-study-mobile.html',
+    const DESKTOP_TO_MOBILE = {
+        '/': ['portfolio-mobile-light', 'portfolio-mobile-dark'],
+        '/projects': ['portfolio-mobile-light#projects', 'portfolio-mobile-dark#projects'],
+        '/about': ['portfolio-mobile-light#about', 'portfolio-mobile-dark#about'],
+        '/clostra': ['clostra-mobile', 'clostra-mobileDark'],
+        '/cropcare-case-study': ['cropcare-case-study-mobile', 'cropcare-case-study-mobileDark'],
+        '/leafai': ['cropcare-mobile', 'cropcare-mobileDark'],
+        '/lign-transport': ['lign-transport-mobile', 'lign-transport-mobileDark'],
+        '/lign-case-study': ['lign-case-study-mobile', 'lign-case-study-mobileDark'],
+        '/ontrack': ['inform-mobile', 'inform-mobileDark'],
+        '/ontrack-case-study': ['inform-case-study-mobile', 'inform-case-study-mobileDark'],
+        '/roster': ['roster-mobile', 'roster-mobileDark']
     };
-    const dark = name => name.replace('portfolio-mobile-light.html', 'portfolio-mobile-dark.html')
-        .replace(/^(?!portfolio-mobile-dark)([^#]+)\.html/, '$1Dark.html');
-    const toPhone = {}, toComputer = {};
-    Object.keys(PAIRS).forEach(function (computer) {
-        const phone = PAIRS[computer];
-        toPhone[computer.toLowerCase()] = phone;
-        toPhone[dark(computer).toLowerCase()] = dark(phone);
-        // The phone homepage stands for Home, About and Projects; going back up it opens Home.
-        const phoneFile = phone.split('#')[0];
-        if (!toComputer[phoneFile.toLowerCase()]) {
-            toComputer[phoneFile.toLowerCase()] = computer;
-            toComputer[dark(phoneFile).toLowerCase()] = dark(computer);
-        }
-    });
-
-    const rawPath = location.pathname.toLowerCase();
-    const normalizedPath = rawPath.replace(/\/+$/, '') || '/';
-    const isAbout = normalizedPath === '/about' || normalizedPath === '/about.html';
-    const here = (normalizedPath.split('/').pop() || 'index.html').toLowerCase();
+    const LEGACY_TO_DESKTOP = {
+        '/bb.html': '/', '/bbdark.html': '/', '/bb': '/',
+        '/projects.html': '/projects', '/projectsdark.html': '/projects',
+        '/about.html': '/about', '/aboutdark.html': '/about',
+        '/clostra.html': '/clostra', '/clostradark.html': '/clostra',
+        '/cropcare-case-study.html': '/cropcare-case-study',
+        '/cropcare-case-studydark.html': '/cropcare-case-study',
+        '/leafai.html': '/leafai', '/leafaidark.html': '/leafai',
+        '/ligntransport.html': '/lign-transport',
+        '/ligntransportdark.html': '/lign-transport',
+        '/lign-case-study.html': '/lign-case-study',
+        '/lign-case-studydark.html': '/lign-case-study',
+        '/ontrack.html': '/ontrack', '/ontrackdark.html': '/ontrack',
+        '/ontrack-case-study.html': '/ontrack-case-study',
+        '/ontrack-case-studydark.html': '/ontrack-case-study',
+        '/roster.html': '/roster', '/rosterdark.html': '/roster'
+    };
+    const MOBILE_TO_DESKTOP = {
+        'clostra-mobile': '/clostra',
+        'cropcare-case-study-mobile': '/cropcare-case-study',
+        'cropcare-mobile': '/leafai',
+        'inform-mobile': '/ontrack',
+        'inform-case-study-mobile': '/ontrack-case-study',
+        'lign-transport-mobile': '/lign-transport',
+        'lign-case-study-mobile': '/lign-case-study',
+        'roster-mobile': '/roster'
+    };
+    const MOBILE_PAIRS = [
+        ['portfolio-mobile-light', 'portfolio-mobile-dark'],
+        ['clostra-mobile', 'clostra-mobileDark'],
+        ['cropcare-case-study-mobile', 'cropcare-case-study-mobileDark'],
+        ['cropcare-mobile', 'cropcare-mobileDark'],
+        ['inform-case-study-mobile', 'inform-case-study-mobileDark'],
+        ['inform-mobile', 'inform-mobileDark'],
+        ['lign-case-study-mobile', 'lign-case-study-mobileDark'],
+        ['lign-transport-mobile', 'lign-transport-mobileDark'],
+        ['roster-mobile', 'roster-mobileDark']
+    ];
     const phone = window.matchMedia('(max-width: 700px)');
-    // Switching cuts short the browser's crossfade between pages, which it reports as a
-    // skipped transition; that's expected here, so it isn't left as an error.
-    const quiet = e => { if (e.viewTransition) e.viewTransition.ready.catch(function () {}); };
-    window.addEventListener('pagereveal', quiet);
-    window.addEventListener('pageswap', quiet);
-    function aboutPhonePage() {
-        let savedTheme;
+    const normalizedPath = function (pathname) {
+        const path = (pathname.replace(/\/+$/, '') || '/').toLowerCase();
+        return path === '/index.html' ? '/' : (LEGACY_TO_DESKTOP[path] || path);
+    };
+    const getTheme = function () {
+        let preference;
         try {
-            savedTheme = localStorage.getItem('theme-preference');
+            preference = localStorage.getItem('theme-preference');
         } catch (error) {
             console.warn('Unable to read the saved theme preference.', error);
         }
-        const isDark = savedTheme === 'dark' ||
-            (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        return `portfolio-mobile-${isDark ? 'dark' : 'light'}.html`;
-    }
-    function go() {
-        if (isAbout) {
-            if (phone.matches) {
-                window.screenSwitching = true;
-                location.replace(aboutPhonePage() + location.search + '#about');
-            } else if (location.pathname !== '/about') {
-                window.screenSwitching = true;
-                location.replace('/about' + location.search + location.hash);
+        if (preference === 'dark' || preference === 'light') return preference;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+    const replace = function (path, hash) {
+        const target = path + location.search + (hash || '');
+        if (target === location.pathname + location.search + location.hash) return;
+        window.screenSwitching = true;
+        location.replace(target);
+    };
+    const mobileName = function (name, theme) {
+        const pair = MOBILE_PAIRS.find(function (item) {
+            return item.some(function (entry) { return entry.toLowerCase() === name.toLowerCase(); });
+        });
+        return pair ? pair[theme === 'dark' ? 1 : 0] : name;
+    };
+    const go = function () {
+        const path = normalizedPath(location.pathname);
+        const theme = getTheme();
+        const isDark = theme === 'dark';
+        const mobileFile = (location.pathname.replace(/\/+$/, '').split('/').pop() || '').toLowerCase();
+        const mobileNameHere = mobileFile.replace(/\.html$/, '');
+        const isMobileFile = MOBILE_PAIRS.some(function (pair) {
+            return pair.some(function (name) { return name.toLowerCase() === mobileNameHere; });
+        });
+
+        if (phone.matches) {
+            const desktopRoute = DESKTOP_TO_MOBILE[path];
+            if (desktopRoute) {
+                const target = desktopRoute[isDark ? 1 : 0];
+                const parts = target.split('#');
+                replace('/' + parts[0], parts[1] ? '#' + parts[1] : location.hash);
+                return;
             }
+            if (isMobileFile) {
+                const target = mobileName(mobileNameHere, theme);
+                if (target.toLowerCase() !== mobileNameHere) replace('/' + target, location.hash);
+                return;
+            }
+            if (location.pathname.toLowerCase() !== path) replace(path, location.hash);
             return;
         }
 
-        let target = (phone.matches ? toPhone : toComputer)[here];
-        if (!target) return;
-        // From the phone homepage's Projects or About part, back to that computer page.
-        const part = { '#projects': 'projects.html', '#about': '/about' }[location.hash];
-        if (!phone.matches && /^portfolio-mobile-/.test(here) && part) {
-            target = /dark/.test(here) ? dark(part) : part;
-            history.replaceState(history.state, '', location.pathname + location.search);   // the hash is used up
+        if (isMobileFile) {
+            const pair = MOBILE_PAIRS.find(function (item) {
+                return item.some(function (entry) { return entry.toLowerCase() === mobileNameHere; });
+            });
+            const mobileBase = pair ? pair[0] : mobileNameHere;
+            let desktop = MOBILE_TO_DESKTOP[mobileBase];
+            if (mobileBase.indexOf('portfolio-mobile-') === 0) {
+                desktop = location.hash === '#about' ? '/about' :
+                    (location.hash === '#projects' ? '/projects' : '/');
+            }
+            if (desktop) replace(desktop, location.hash);
+            return;
         }
-        // Keep the section being looked at, unless the partner names its own (e.g. #projects),
-        // and any preview settings (e.g. ?avatarDate=2026-10-31).
-        const [file, hash] = target.split('#');
-        window.screenSwitching = true;   // scripts/analytics.js leaves this page uncounted
-        location.replace(file + location.search + (hash ? '#' + hash : location.hash));
-    }
+        if (location.pathname !== path) replace(path, location.hash);
+    };
+
     go();
     if (phone.addEventListener) phone.addEventListener('change', go);
+    else window.addEventListener('resize', go);
 })();

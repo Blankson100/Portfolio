@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lign: a personalised trotro for your school or workplace - PortoBlknszzz</title>
-    <meta name="description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <title>Lign | Bright Blankson</title>
+    <meta name="description" content="The Lign case study: designing a personalised trotro service for schools and workplaces.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akornor Blankson">
-    <meta property="og:title" content="Akornor Blankson, Product Designer">
-    <meta property="og:description" content="Product designer from Accra, Ghana. I design products that make sense the very first time you use them.">
+    <meta property="og:title" content="Lign | Bright Blankson">
+    <meta property="og:description" content="The Lign case study: designing a personalised trotro service for schools and workplaces.">
     <meta property="og:image" content="https://akornor.org/share-card.jpg?v=20261208">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -496,9 +496,9 @@
     </div>
     <nav class="navbar">
         <ul class="nav-menu">
-            <li id="nav-home"><a href="BBDark.html">Home</a></li>
-            <li id="nav-projects"><a href="projectsDark.html">Projects</a></li>
-            <li id="nav-about"><a href="aboutDark.html">About</a></li>
+            <li id="nav-home"><a href="/">Home</a></li>
+            <li id="nav-projects"><a href="/projects">Projects</a></li>
+            <li id="nav-about"><a href="/about">About</a></li>
         </ul>
     </nav>
     <div id="content">
@@ -637,7 +637,7 @@
         function smartBack() {
             const project = 'LignTransport' + (document.body.classList.contains('dark-mode') ? 'Dark' : '') + '.html';
             const from = document.referrer.split(/[?#]/)[0].split('/').pop().toLowerCase();
-            if (from === 'ligntransport.html' || from === 'ligntransportdark.html') {
+            if (from === '/lign-transport' || from === '/lign-transport') {
                 history.back();
                 return;
             }
@@ -659,7 +659,7 @@
         // address becomes the other mode's page, so reloading or sharing it keeps the mode, and
         // the menu points at that mode's pages.
         const modeButtons = document.querySelectorAll('.mode-btn');
-        const MENU = { 'nav-home': ['BB.html', 'BBDark.html'], 'nav-projects': ['projects.html', 'projectsDark.html'], 'nav-about': ['about.html', 'aboutDark.html'] };
+        const MENU = { 'nav-home': ['/', '/'], 'nav-projects': ['/projects', '/projects'], 'nav-about': ['/about', '/about'] };
         function setMode(dark) {
             if (document.body.classList.contains('dark-mode') === dark) return;
             function apply() {
@@ -669,7 +669,7 @@
                 Object.keys(MENU).forEach(function (id) {
                     document.querySelector('#' + id + ' a').setAttribute('href', MENU[id][dark ? 1 : 0]);
                 });
-                history.replaceState(history.state, '', (dark ? 'lign-case-studyDark.html' : 'lign-case-study.html') + location.search + location.hash);
+                history.replaceState(history.state, '', (dark ? '/lign-case-study' : '/lign-case-study') + location.search + location.hash);
                 document.dispatchEvent(new Event('modechange'));
             }
             if (document.startViewTransition) document.startViewTransition(apply);
