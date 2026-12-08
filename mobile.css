@@ -183,8 +183,34 @@ body.dark-mode .m-link {
     transform-origin: 10px 11px;
     animation: m-crop-unfurl 6s steps(5, end) infinite;
 }
+.m-project-icon .m-inform-clover,
+.m-project-icon .m-inform-cross {
+    transform-box: view-box;
+    transform-origin: 10px 10px;
+    animation-duration: 2.8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+.m-project-icon .m-inform-clover {
+    opacity: 1;
+    animation-name: m-inform-clover-morph;
+}
+.m-project-icon .m-inform-cross {
+    opacity: 0;
+    animation-name: m-inform-cross-morph;
+}
 .m-project-icon .m-lign-bus {
-    animation: m-lign-bus-drive 1.6s steps(4, end) infinite alternate;
+    animation: m-lign-bus-drive 2.4s ease-in-out infinite alternate;
+}
+.m-project-icon .m-lign-wheel {
+    transform-box: view-box;
+    animation: m-lign-wheel-turn 0.9s steps(4, end) infinite;
+}
+.m-project-icon .m-lign-wheel-left { transform-origin: 5.5px 13.5px; }
+.m-project-icon .m-lign-wheel-right { transform-origin: 11.5px 13.5px; }
+.m-project-icon .m-lign-road {
+    animation: m-lign-road-slide 1.1s linear infinite;
 }
 .m-project-icon .m-clostra-bee {
     animation: m-clostra-harvest 3s steps(4, end) infinite alternate;
@@ -212,9 +238,25 @@ body.dark-mode .m-link {
     60%, 82% { transform: scale(1); opacity: 1; }
     100% { transform: scale(0.1); opacity: 0.2; }
 }
+@keyframes m-inform-clover-morph {
+    0%, 12% { opacity: 1; transform: scale(1) rotate(0deg); }
+    88%, 100% { opacity: 0; transform: scale(0.18) rotate(45deg); }
+}
+@keyframes m-inform-cross-morph {
+    0%, 12% { opacity: 0; transform: scale(0.18) rotate(-45deg); }
+    88%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
 @keyframes m-lign-bus-drive {
     from { transform: translateX(0); }
     to { transform: translateX(4px); }
+}
+@keyframes m-lign-wheel-turn {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes m-lign-road-slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-6px); }
 }
 @keyframes m-clostra-harvest {
     from { transform: translateX(0); }
@@ -230,14 +272,20 @@ body.dark-mode .m-link {
 }
 @media (prefers-reduced-motion: reduce) {
     .m-project-icon,
+    .m-project-icon .m-inform-clover,
+    .m-project-icon .m-inform-cross,
     .m-project-icon .m-crop-plant,
     .m-project-icon .m-crop-stem,
     .m-project-icon .m-crop-leaves,
     .m-project-icon .m-lign-bus,
+    .m-project-icon .m-lign-wheel,
+    .m-project-icon .m-lign-road,
     .m-project-icon .m-clostra-bee,
     .m-project-icon .m-roster-member {
         animation: none;
     }
+    .m-project-icon .m-inform-clover { opacity: 0; }
+    .m-project-icon .m-inform-cross { opacity: 1; }
 }
 /* "Tap" beside the first project, circled in blue pencil: the word fades in and the pencil
    scribbles round it twice, the second lap wider and tilted, trailing off at the end

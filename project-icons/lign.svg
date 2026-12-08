@@ -1,16 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="m-project-icon" viewBox="0 0 20 20" shape-rendering="crispEdges">
-  <rect x="1" y="1" width="18" height="18" fill="#E9F5FF" stroke="#0B4C7F"/>
+  <rect x="1" y="1" width="18" height="18" fill="#BFE9F3" stroke="#0B4C7F"/>
+  <g fill="#ECFCFF">
+    <rect x="3" y="3" width="4" height="1"/>
+    <rect x="4" y="2" width="2" height="1"/>
+    <rect x="13" y="4" width="4" height="1"/>
+    <rect x="14" y="3" width="2" height="1"/>
+  </g>
+  <rect x="2" y="12" width="16" height="1" fill="#687F8B"/>
+  <rect x="2" y="13" width="16" height="5" fill="#304552"/>
+  <g class="m-lign-road" fill="#E2C984">
+    <rect x="3" y="15" width="3" height="1"/>
+    <rect x="9" y="15" width="3" height="1"/>
+    <rect x="15" y="15" width="2" height="1"/>
+  </g>
   <g class="m-lign-bus">
-    <rect x="4" y="4" width="8" height="2" fill="#0B4C7F"/>
-    <rect x="2" y="6" width="12" height="7" fill="#0B4C7F"/>
-    <rect x="3" y="7" width="3" height="3" fill="#D9F0FF"/>
-    <rect x="7" y="7" width="3" height="3" fill="#D9F0FF"/>
-    <rect x="11" y="7" width="2" height="3" fill="#D9F0FF"/>
-    <rect x="2" y="12" width="12" height="2" fill="#0B4C7F"/>
-    <rect x="4" y="14" width="3" height="2" fill="#0B4C7F"/>
-    <rect x="10" y="14" width="3" height="2" fill="#0B4C7F"/>
-    <rect x="5" y="14" width="1" height="1" fill="#B8DBF2"/>
-    <rect x="11" y="14" width="1" height="1" fill="#B8DBF2"/>
-    <rect x="13" y="11" width="1" height="1" fill="#F4C84A"/>
+    <rect x="4" y="5" width="8" height="1" fill="#103E68"/>
+    <rect x="3" y="6" width="11" height="1" fill="#17649E"/>
+    <rect x="2" y="7" width="13" height="5" fill="#155987"/>
+    <rect x="3" y="7" width="11" height="4" fill="#2D8FD2"/>
+    <rect x="4" y="8" width="2" height="2" fill="#D5F4FF"/>
+    <rect x="7" y="8" width="2" height="2" fill="#B9E6F4"/>
+    <rect x="10" y="8" width="3" height="2" fill="#D5F4FF"/>
+    <rect x="10" y="10" width="2" height="2" fill="#17649E"/>
+    <rect x="3" y="11" width="11" height="1" fill="#0E4774"/>
+    <rect x="2" y="12" width="13" height="1" fill="#103E68"/>
+    <rect x="14" y="10" width="1" height="1" fill="#FFE48A"/>
+    <g class="m-lign-wheel m-lign-wheel-left">
+      <rect x="4" y="12" width="3" height="3" fill="#17232B"/>
+      <rect x="5" y="13" width="1" height="1" fill="#D7E5E8"/>
+      <rect x="5" y="12" width="1" height="1" fill="#718A96"/>
+    </g>
+    <g class="m-lign-wheel m-lign-wheel-right">
+      <rect x="10" y="12" width="3" height="3" fill="#17232B"/>
+      <rect x="11" y="13" width="1" height="1" fill="#D7E5E8"/>
+      <rect x="11" y="12" width="1" height="1" fill="#718A96"/>
+    </g>
   </g>
 </svg>

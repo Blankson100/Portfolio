@@ -14,7 +14,7 @@
             return Promise.reject(new Error('Invalid mobile project icon target.'));
         }
 
-        return fetch(iconPath + '?v=5').then(function (response) {
+        return fetch(iconPath + '?v=6').then(function (response) {
             if (!response.ok) throw new Error('Could not load ' + iconPath + ' (' + response.status + ').');
             return response.text();
         }).then(function (markup) {
