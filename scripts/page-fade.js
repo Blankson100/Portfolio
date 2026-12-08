@@ -22,9 +22,31 @@
     // place, and the other mode's page goes straight there once it's laid out (and again
     // when its images have loaded, unless the reader has scrolled by then).
     const MODE_PLACE = 'modeSwitchPlace';
-    const samePage = path => path.split('/').pop().toLowerCase().replace(/(dark|-light|-dark)(?=\.html$)/, '');
+    const samePage = path => path.toLowerCase()
+        .replace(/\.html$/, '')
+        .replace(/^\/dark(?=\/|$)/, '')
+        .replace(/dark$/, '')
+        .replace(/^\/+|\/+$/g, '')
+        .replace(/^portfolio-mobile-(light|dark)$/, '');
     document.addEventListener('click', function (e) {
-        if (!e.target.closest('.mode-btn, .m-mode')) return;
+        const link = e.target.closest('a[href]');
+        if (!link || link.hasAttribute('download')) return;
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin || (url.pathname === location.pathname && url.hash)) return;
+        const route = window.portfolioRouteForPage && window.portfolioRouteForPage(url.pathname, url.hash);
+        if (route && route !== url.pathname) {
+            link.setAttribute('href', route + url.search + url.hash);
+        }
+    }, true);
+    document.addEventListener('click', function (e) {
+        const control = e.target.closest('.mode-btn, .m-mode');
+        if (!control) return;
+        const requestedMode = control.getAttribute('title') || control.getAttribute('aria-label') || '';
+        if (/dark/i.test(requestedMode)) {
+            try { localStorage.setItem('portfolio-mode', 'dark'); } catch (err) { /* storage blocked */ }
+        } else if (/light/i.test(requestedMode)) {
+            try { localStorage.setItem('portfolio-mode', 'light'); } catch (err) { /* storage blocked */ }
+        }
         try {
             sessionStorage.setItem(MODE_PLACE, JSON.stringify({ page: samePage(location.pathname), y: window.scrollY, at: Date.now() }));
         } catch (err) { /* storage blocked: the page starts at the top as before */ }
@@ -83,7 +105,8 @@
             window.smartBack();
             return;
         }
-        if (/\/(bb(dark)?|portfolio-mobile-(light|dark))\.html$/i.test(window.location.pathname)) return;
+        if (/^\/(?:dark)?$/i.test(window.location.pathname)
+            || /\/(bb(dark)?|portfolio-mobile-(light|dark))\.html$/i.test(window.location.pathname)) return;
         e.preventDefault();
         window.fadeNavigate(document.body.classList.contains('dark-mode') ? 'BBDark.html' : 'BB.html');
     });
