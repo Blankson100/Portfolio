@@ -156,6 +156,50 @@ body.dark-mode .m-link {
     font-weight: 500;
     color: var(--m-muted);
 }
+.m-list .m-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.m-list .m-item-link[data-project-icon] .m-title::before {
+    content: "";
+    display: block;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    animation: m-project-icon-float 3.8s ease-in-out infinite;
+}
+.m-item-link[data-project-icon="inform"] .m-title::before {
+    background-image: url("project-icons/inform.svg");
+}
+.m-item-link[data-project-icon="crop-care"] .m-title::before {
+    background-image: url("project-icons/crop-care.svg");
+}
+.m-item-link[data-project-icon="lign"] .m-title::before {
+    background-image: url("project-icons/lign.svg");
+}
+.m-item-link[data-project-icon="clostra"] .m-title::before {
+    background-image: url("project-icons/clostra.svg");
+}
+.m-item-link[data-project-icon="roster"] .m-title::before {
+    background-image: url("project-icons/roster.svg");
+}
+.m-list .m-item:nth-child(2) .m-title::before { animation-delay: -0.7s; }
+.m-list .m-item:nth-child(3) .m-title::before { animation-delay: -1.4s; }
+.m-list .m-item:nth-child(4) .m-title::before { animation-delay: -2.1s; }
+.m-list .m-item:nth-child(5) .m-title::before { animation-delay: -2.8s; }
+@keyframes m-project-icon-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .m-list .m-item-link[data-project-icon] .m-title::before {
+        animation: none;
+    }
+}
 /* "Tap" beside the first project, circled in blue pencil: the word fades in and the pencil
    scribbles round it twice, the second lap wider and tilted, trailing off at the end
    (scripts/tap-circle.js starts it once the project is on screen, on every visit). */
