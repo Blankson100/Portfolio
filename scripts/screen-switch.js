@@ -94,12 +94,16 @@
         const routePath = currentRoute();
         let target = (phone.matches ? toPhone : toComputer)[here];
         if (!target) {
-            const canonicalPath = routeForPage(here, location.hash);
-            if (canonicalPath && canonicalPath !== routePath) {
+            function normalizeAddress() {
+                const canonicalPath = routeForPage(here, location.hash);
+                const currentPath = currentRoute();
+                if (!canonicalPath || canonicalPath === currentPath) return;
                 const mobileHomeSection = /^portfolio-mobile-(light|dark)\.html$/i.test(here)
                     && (location.hash === '#about' || location.hash === '#projects');
                 history.replaceState(history.state, '', canonicalPath + location.search + (mobileHomeSection ? '' : location.hash));
             }
+            if (document.readyState === 'complete') normalizeAddress();
+            else window.addEventListener('load', normalizeAddress, { once: true });
             return;
         }
         // From the phone homepage's Projects or About part, back to that computer page.

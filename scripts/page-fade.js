@@ -22,7 +22,9 @@
     // place, and the other mode's page goes straight there once it's laid out (and again
     // when its images have loaded, unless the reader has scrolled by then).
     const MODE_PLACE = 'modeSwitchPlace';
-    const samePage = path => path.toLowerCase()
+    const samePage = (path, hash) => (window.portfolioRouteForPage
+        ? window.portfolioRouteForPage(path, hash || '')
+        : path).toLowerCase()
         .replace(/\.html$/, '')
         .replace(/^\/dark(?=\/|$)/, '')
         .replace(/dark$/, '')
@@ -48,7 +50,7 @@
             try { localStorage.setItem('portfolio-mode', 'light'); } catch (err) { /* storage blocked */ }
         }
         try {
-            sessionStorage.setItem(MODE_PLACE, JSON.stringify({ page: samePage(location.pathname), y: window.scrollY, at: Date.now() }));
+            sessionStorage.setItem(MODE_PLACE, JSON.stringify({ page: samePage(location.pathname, location.hash), y: window.scrollY, at: Date.now() }));
         } catch (err) { /* storage blocked: the page starts at the top as before */ }
     }, true);
     let place = null;
@@ -56,7 +58,7 @@
         place = JSON.parse(sessionStorage.getItem(MODE_PLACE));
         sessionStorage.removeItem(MODE_PLACE);
     } catch (err) { /* nothing noted */ }
-    if (place && place.y > 0 && place.page === samePage(location.pathname) && Date.now() - place.at < 15000) {
+    if (place && place.y > 0 && place.page === samePage(location.pathname, location.hash) && Date.now() - place.at < 15000) {
         let moved = false;
         const goBack = function () { window.scrollTo({ top: place.y, behavior: 'instant' }); };
         ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
