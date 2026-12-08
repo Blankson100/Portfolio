@@ -173,19 +173,19 @@ body.dark-mode .m-link {
     animation: m-project-icon-float 3.8s ease-in-out infinite;
 }
 .m-item-link[data-project-icon="inform"] .m-title::before {
-    background-image: url("project-icons/inform.svg");
+    background-image: url("project-icons/inform.svg?v=2");
 }
 .m-item-link[data-project-icon="crop-care"] .m-title::before {
-    background-image: url("project-icons/crop-care.svg");
+    background-image: url("project-icons/crop-care.svg?v=2");
 }
 .m-item-link[data-project-icon="lign"] .m-title::before {
-    background-image: url("project-icons/lign.svg");
+    background-image: url("project-icons/lign.svg?v=2");
 }
 .m-item-link[data-project-icon="clostra"] .m-title::before {
-    background-image: url("project-icons/clostra.svg");
+    background-image: url("project-icons/clostra.svg?v=2");
 }
 .m-item-link[data-project-icon="roster"] .m-title::before {
-    background-image: url("project-icons/roster.svg");
+    background-image: url("project-icons/roster.svg?v=2");
 }
 .m-list .m-item:nth-child(2) .m-title::before { animation-delay: -0.7s; }
 .m-list .m-item:nth-child(3) .m-title::before { animation-delay: -1.4s; }

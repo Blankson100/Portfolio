@@ -1,18 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <g fill="#1E5E3A">
-    <rect x="8" y="1" width="3" height="2"/>
-    <rect x="6" y="3" width="6" height="2"/>
-    <rect x="4" y="5" width="9" height="2"/>
-    <rect x="3" y="7" width="10" height="2"/>
-    <rect x="4" y="9" width="8" height="2"/>
-    <rect x="6" y="11" width="5" height="2"/>
-    <rect x="8" y="13" width="2" height="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges">
+  <style>
+    @keyframes plant-sway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-4deg); }
+    }
+    .plant {
+      transform-box: view-box;
+      transform-origin: 10px 14px;
+      animation: plant-sway 3s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .plant { animation: none; }
+    }
+  </style>
+  <rect x="1" y="1" width="18" height="18" fill="#F0F8E9" stroke="#356B3A"/>
+  <g class="plant">
+    <rect x="9" y="7" width="2" height="7" fill="#26733B"/>
+    <rect x="5" y="6" width="5" height="3" fill="#6DBE45"/>
+    <rect x="3" y="5" width="3" height="3" fill="#3E963F"/>
+    <rect x="10" y="4" width="5" height="3" fill="#6DBE45"/>
+    <rect x="14" y="3" width="2" height="3" fill="#3E963F"/>
+    <rect x="7" y="9" width="3" height="2" fill="#3E963F"/>
   </g>
-  <g fill="#6DBE45">
-    <rect x="9" y="3" width="2" height="2"/>
-    <rect x="7" y="5" width="2" height="2"/>
-    <rect x="5" y="7" width="2" height="2"/>
-    <rect x="7" y="9" width="2" height="2"/>
-    <rect x="9" y="11" width="1" height="2"/>
-  </g>
+  <rect x="6" y="14" width="8" height="2" fill="#315B35"/>
+  <rect x="7" y="16" width="6" height="2" fill="#B56B3C"/>
 </svg>

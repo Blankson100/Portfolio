@@ -1,16 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <g fill="#5A4300">
-    <rect x="5" y="1" width="6" height="2"/>
-    <rect x="3" y="3" width="3" height="4"/>
-    <rect x="10" y="3" width="3" height="4"/>
-    <rect x="3" y="6" width="10" height="2"/>
-    <rect x="2" y="8" width="12" height="6"/>
-    <rect x="4" y="14" width="8" height="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges">
+  <style>
+    @keyframes bee-pass {
+      0%, 15% { transform: translateX(0); }
+      85%, 100% { transform: translateX(2px); }
+    }
+    @keyframes honey-drop {
+      0%, 25%, 100% { transform: translateY(0); }
+      60%, 75% { transform: translateY(2px); }
+    }
+    .bee { animation: bee-pass 2.4s steps(2, end) infinite alternate; }
+    .drop { animation: honey-drop 1.8s steps(2, end) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bee, .drop { animation: none; }
+    }
+  </style>
+  <rect x="1" y="1" width="18" height="18" fill="#FFF8E5" stroke="#A96D13"/>
+  <g fill="#D89B25">
+    <rect x="13" y="4" width="3" height="2"/>
+    <rect x="11" y="6" width="3" height="2"/>
+    <rect x="14" y="6" width="3" height="2"/>
+    <rect x="12" y="8" width="3" height="2"/>
+    <rect x="15" y="8" width="2" height="2"/>
   </g>
   <g fill="#F4C84A">
-    <rect x="6" y="3" width="4" height="4"/>
-    <rect x="4" y="9" width="8" height="4"/>
+    <rect x="14" y="5" width="1" height="1"/>
+    <rect x="12" y="7" width="1" height="1"/>
+    <rect x="15" y="7" width="1" height="1"/>
+    <rect x="13" y="9" width="1" height="1"/>
   </g>
-  <rect x="7" y="10" width="2" height="3" fill="#5A4300"/>
-  <rect x="7" y="9" width="2" height="2" fill="#5A4300"/>
+  <rect x="13" y="14" width="5" height="3" fill="#F4C84A" stroke="#7C4A0C"/>
+  <rect x="14" y="13" width="3" height="1" fill="#7C4A0C"/>
+  <rect x="14" y="15" width="1" height="1" fill="#FFE9A3"/>
+  <g class="drop" fill="#F0A51B">
+    <rect x="14" y="11" width="2" height="2"/>
+  </g>
+  <g class="bee">
+    <rect x="3" y="6" width="2" height="2" fill="#D6F1FF"/>
+    <rect x="6" y="5" width="2" height="2" fill="#D6F1FF"/>
+    <rect x="3" y="8" width="6" height="3" fill="#F4C84A"/>
+    <rect x="4" y="8" width="1" height="3" fill="#382B18"/>
+    <rect x="7" y="8" width="1" height="3" fill="#382B18"/>
+    <rect x="9" y="8" width="2" height="2" fill="#382B18"/>
+    <rect x="10" y="7" width="1" height="1" fill="#382B18"/>
+    <rect x="11" y="10" width="1" height="1" fill="#382B18"/>
+  </g>
 </svg>
