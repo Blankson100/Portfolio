@@ -69,6 +69,11 @@
     }
 
     window.fadeNavigate = function (href) {
+        const url = new URL(href, window.location.href);
+        if (url.origin === window.location.origin) {
+            const route = window.portfolioRouteForPage && window.portfolioRouteForPage(url.pathname, url.hash);
+            href = (route || url.pathname) + url.search + url.hash;
+        }
         // The browser's own crossfade works off the page's real last frame, so fading it
         // out first would only blank what it captures.
         if (crossFade) {

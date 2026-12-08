@@ -126,7 +126,7 @@
         // and any preview settings (e.g. ?avatarDate=2026-10-31).
         const [file, hash] = target.split('#');
         window.screenSwitching = true;   // scripts/analytics.js leaves this page uncounted
-        location.replace(file + location.search + (hash ? '#' + hash : location.hash));
+        location.replace('/' + file.replace(/^\/+/, '') + location.search + (hash ? '#' + hash : location.hash));
     }
     go();
     if (phone.addEventListener) phone.addEventListener('change', go);
