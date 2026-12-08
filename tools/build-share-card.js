@@ -1,8 +1,8 @@
 // Builds the share cards in share-cards/ (1200x630 each): the picture X, WhatsApp, LinkedIn
 // and iMessage show when someone shares a link to the site. Each is Home in small: the avatar,
-// the name, "I Make things.", the three project cards and the strip of flyers along the
-// bottom, drawn with the site's own BB.css, avatar.js and holiday.js so it matches the site
-// on that day. everyday.jpg has the bees and the avatar's everyday look (clear glasses,
+// the name, "I Make things.", and the strip of flyers along the bottom, drawn with the
+// site's own BB.css, avatar.js and holiday.js so it matches the site on that day.
+// everyday.jpg has the bees and the avatar's everyday look (clear glasses,
 // earring); each holiday's card (named as in scripts/holiday.js) has that day's outfit, its
 // wish in the thought bubble and its flyers. Previews show one frame, so the flyers stand
 // still. api/share-card.js picks the card for the day.
@@ -52,7 +52,6 @@ body { opacity: 1 !important; margin: 0; background: #F0F0F0; }
 .share-name { font-size: 23px; line-height: 1.15; margin-top: 14px; }
 .share-role { font-size: 16px; color: var(--muted); margin-top: 3px; }
 .share-line { font-family: 'Bodoni Moda', serif; font-size: 15px; margin-top: 12px; }
-.share-cards { position: absolute; left: 272px; top: 22px; width: 620px; display: flex; flex-wrap: wrap; gap: 20px; transform: scale(0.474); transform-origin: 0 0; }
 /* The flyers a little bigger than on the page, so they still show in a small preview. */
 .share-strip { position: absolute; left: 0; right: 0; bottom: 0; }
 .share-strip .bee-end { height: 54px; }
@@ -67,11 +66,6 @@ body { opacity: 1 !important; margin: 0; background: #F0F0F0; }
     <div class="share-name">Akornor Blankson</div>
     <div class="share-role">Product Design</div>
     <div class="share-line">I Make things.</div>
-</div>
-<div class="share-cards">
-    <div class="leafAi"><div class="grid-container"></div></div>
-    <div class="Lign"><div class="grid-container"></div></div>
-    <div class="IncFig"><div class="grid-container"></div></div>
 </div>
 <div class="share-strip">${footer}</div>
 <script src="scripts/avatar.js"></script>
