@@ -161,42 +161,81 @@ body.dark-mode .m-link {
     align-items: center;
     gap: 8px;
 }
-.m-list .m-item-link[data-project-icon] .m-title::before {
-    content: "";
+.m-project-icon {
     display: block;
     flex: 0 0 20px;
     width: 20px;
     height: 20px;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
     animation: m-project-icon-float 3.8s ease-in-out infinite;
 }
-.m-item-link[data-project-icon="inform"] .m-title::before {
-    background-image: url("project-icons/inform.svg?v=2");
+.m-project-icon .m-crop-plant {
+    transform-box: view-box;
+    transform-origin: 10px 14px;
+    animation: m-crop-sway 4.8s ease-in-out infinite;
 }
-.m-item-link[data-project-icon="crop-care"] .m-title::before {
-    background-image: url("project-icons/crop-care.svg?v=2");
+.m-project-icon .m-crop-stem {
+    transform-box: view-box;
+    transform-origin: 10px 14px;
+    animation: m-crop-grow 6s steps(8, end) infinite;
 }
-.m-item-link[data-project-icon="lign"] .m-title::before {
-    background-image: url("project-icons/lign.svg?v=2");
+.m-project-icon .m-crop-leaves {
+    transform-box: view-box;
+    transform-origin: 10px 11px;
+    animation: m-crop-unfurl 6s steps(5, end) infinite;
 }
-.m-item-link[data-project-icon="clostra"] .m-title::before {
-    background-image: url("project-icons/clostra.svg?v=2");
+.m-project-icon .m-lign-bus {
+    animation: m-lign-bus-drive 1.6s steps(4, end) infinite alternate;
 }
-.m-item-link[data-project-icon="roster"] .m-title::before {
-    background-image: url("project-icons/roster.svg?v=2");
+.m-project-icon .m-clostra-bee {
+    animation: m-clostra-harvest 3s steps(4, end) infinite alternate;
 }
-.m-list .m-item:nth-child(2) .m-title::before { animation-delay: -0.7s; }
-.m-list .m-item:nth-child(3) .m-title::before { animation-delay: -1.4s; }
-.m-list .m-item:nth-child(4) .m-title::before { animation-delay: -2.1s; }
-.m-list .m-item:nth-child(5) .m-title::before { animation-delay: -2.8s; }
+.m-project-icon .m-roster-member {
+    animation: m-roster-bob 1.4s steps(2, end) infinite;
+}
+.m-project-icon .m-roster-left { animation-delay: -0.35s; }
+.m-project-icon .m-roster-right { animation-delay: -0.7s; }
+.m-list .m-item:nth-child(2) .m-project-icon { animation-delay: -0.7s; }
+.m-list .m-item:nth-child(3) .m-project-icon { animation-delay: -1.4s; }
+.m-list .m-item:nth-child(4) .m-project-icon { animation-delay: -2.1s; }
+.m-list .m-item:nth-child(5) .m-project-icon { animation-delay: -2.8s; }
+@keyframes m-crop-sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-4deg); }
+}
+@keyframes m-crop-grow {
+    0%, 12% { transform: scaleY(0.08); }
+    50%, 82% { transform: scaleY(1); }
+    100% { transform: scaleY(0.08); }
+}
+@keyframes m-crop-unfurl {
+    0%, 33% { transform: scale(0.1); opacity: 0.2; }
+    60%, 82% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.1); opacity: 0.2; }
+}
+@keyframes m-lign-bus-drive {
+    from { transform: translateX(0); }
+    to { transform: translateX(4px); }
+}
+@keyframes m-clostra-harvest {
+    from { transform: translateX(0); }
+    to { transform: translateX(4px); }
+}
+@keyframes m-roster-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1px); }
+}
 @keyframes m-project-icon-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .m-list .m-item-link[data-project-icon] .m-title::before {
+    .m-project-icon,
+    .m-project-icon .m-crop-plant,
+    .m-project-icon .m-crop-stem,
+    .m-project-icon .m-crop-leaves,
+    .m-project-icon .m-lign-bus,
+    .m-project-icon .m-clostra-bee,
+    .m-project-icon .m-roster-member {
         animation: none;
     }
 }
