@@ -8,6 +8,14 @@
 // - Once the page scrolls under them, a soft disc fades in behind both.
 (function () {
     const body = document.body, btn = document.querySelector('.m-mode'), back = document.querySelector('.m-back');
+    const hapticTargets = 'a.m-item-link, button, .m-act, .m-go, .m-back, .m-mode';
+    document.addEventListener('pointerdown', function (event) {
+        if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+        const target = event.target instanceof Element ? event.target.closest(hapticTargets) : null;
+        if (!target || target.hasAttribute('disabled') || target.getAttribute('aria-disabled') === 'true') return;
+        if (typeof navigator.vibrate === 'function') navigator.vibrate(12);
+    }, { passive: true });
+
     if (btn && btn.tagName === 'A') {
         btn.addEventListener('click', function () {
             try {
