@@ -1,4 +1,4 @@
-// Keep desktop pages on the wide layout and switch to the matching mobile page below 700px.
+// Keep desktop pages on the wide layout and switch to the matching mobile page at 768px and below.
 (function () {
     const DESKTOP_TO_MOBILE = {
         '/': ['portfolio-mobile-light', 'portfolio-mobile-dark'],
@@ -51,12 +51,35 @@
         ['lign-transport-mobile', 'lign-transport-mobileDark'],
         ['roster-mobile', 'roster-mobileDark']
     ];
-    const phone = window.matchMedia('(max-width: 700px)');
+    const LOCAL_DESKTOP_PAGES = {
+        '/': '/index.html',
+        '/projects': '/projects.html',
+        '/about': '/about.html',
+        '/clostra': '/clostra.html',
+        '/cropcare-case-study': '/cropcare-case-study.html',
+        '/leafai': '/leafai.html',
+        '/lign-transport': '/LignTransport.html',
+        '/lign-case-study': '/lign-case-study.html',
+        '/ontrack': '/ontrack.html',
+        '/ontrack-case-study': '/ontrack-case-study.html',
+        '/roster': '/roster.html'
+    };
+    const isLocalhost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    const phone = window.matchMedia('(max-width: 768px)');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
     const normalizedPath = function (pathname) {
         const path = (pathname.replace(/\/+$/, '') || '/').toLowerCase();
         return path === '/index.html' ? '/' : (LEGACY_TO_DESKTOP[path] || path);
     };
     const getTheme = function () {
+        if (phone.matches) {
+            if (isLocalhost) {
+                const override = new URLSearchParams(location.search).get('theme');
+                if (override === 'dark' || override === 'light') return override;
+            }
+            return systemTheme.matches ? 'dark' : 'light';
+        }
+
         let preference;
         try {
             preference = localStorage.getItem('theme-preference');
@@ -64,9 +87,12 @@
             console.warn('Unable to read the saved theme preference.', error);
         }
         if (preference === 'dark' || preference === 'light') return preference;
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        return systemTheme.matches ? 'dark' : 'light';
     };
     const replace = function (path, hash) {
+        if (isLocalhost && !/\.html$/i.test(path)) {
+            path = LOCAL_DESKTOP_PAGES[path] || (path.replace(/\/+$/, '') + '.html');
+        }
         const target = path + location.search + (hash || '');
         if (target === location.pathname + location.search + location.hash) return;
         window.screenSwitching = true;
@@ -124,4 +150,13 @@
     go();
     if (phone.addEventListener) phone.addEventListener('change', go);
     else window.addEventListener('resize', go);
+    if (systemTheme.addEventListener) {
+        systemTheme.addEventListener('change', function () {
+            if (phone.matches) go();
+        });
+    } else if (systemTheme.addListener) {
+        systemTheme.addListener(function () {
+            if (phone.matches) go();
+        });
+    }
 })();
